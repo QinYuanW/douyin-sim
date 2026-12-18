@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <path
+      id="dyNote"
+      d="M33.6 12.5 H39.4 A9.2 9.2 0 0 0 48.6 21.7 V27.5 A15.0 15.0 0 0 1 39.4 24.34 V39.4 A11.8 11.8 0 1 1 27.6 27.6 V33.4 A6.0 6.0 0 1 0 33.6 39.4 V12.5 Z"
+    />
+    <clipPath id="cyanClip">
+      <use href="#dyNote" transform="translate(-2.4, -2.0)" />
+    </clipPath>
+  </defs>
+
+  <!-- 抖音纯黑圆角方块底座 -->
+  <rect width="64" height="64" rx="14" fill="#08080A" />
+
+  <!-- 左上偏移青色音符层 -->
+  <use href="#dyNote" transform="translate(-2.4, -2.0)" fill="#25F4EE" />
+
+  <!-- 右下偏移洋红音符层 -->
+  <use href="#dyNote" transform="translate(2.4, 2.0)" fill="#FE2C55" />
+
+  <!-- 青红交集区域精准纯白填充（零 mix-blend-mode 兼容性隐患） -->
+  <g clip-path="url(#cyanClip)">
+    <use href="#dyNote" transform="translate(2.4, 2.0)" fill="#FFFFFF" />
+  </g>
+</svg>
