@@ -80,6 +80,12 @@ resetVhAndPx()
 onMounted(() => {
   store.init()
   resetVhAndPx()
+  // 支持 ?mode=dm 直达抖音私信消息页
+  const params = new URLSearchParams(window.location.search)
+  if (params.get('mode') === 'dm' && route.path !== '/message' && !route.path.startsWith('/message/')) {
+    const openId = params.get('open')
+    router.replace(openId ? { path: '/message', query: { open: openId } } : { path: '/message' })
+  }
   // 监听resize事件 视图大小发生变化就重新计算1vh的值
   window.addEventListener('resize', () => {
     resetVhAndPx()
